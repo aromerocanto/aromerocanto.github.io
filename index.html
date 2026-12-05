@@ -57,6 +57,32 @@
             text-decoration: underline;
         }
 
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 1;
+            padding: 8px 14px;
+            border: 1px solid var(--accent);
+            background: var(--background);
+        }
+
+        .skip-link:not(:focus) {
+            clip-path: inset(50%);
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            padding: 0;
+            border: 0;
+            white-space: nowrap;
+        }
+
         h1, h2, h3 {
             font-family: Georgia, "Times New Roman", serif;
             font-weight: normal;
@@ -336,7 +362,14 @@
             }
 
             nav {
-                gap: 18px;
+                gap: 0 16px;
+            }
+
+            nav a,
+            .links a {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
             }
 
             .hero {
@@ -374,6 +407,8 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- NAVIGATION -->
 
     <header>
@@ -398,7 +433,7 @@
     </header>
 
 
-    <main class="container">
+    <main class="container" id="main-content" tabindex="-1">
 
 
         <!-- ABOUT ME -->
